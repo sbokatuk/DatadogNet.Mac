@@ -1,12 +1,12 @@
 # DatadogNet.Mac
 
-[![dd-sdk-ios 3.15.0](https://img.shields.io/badge/dd--sdk--ios-3.15.0-632CA6)](https://github.com/DataDog/dd-sdk-ios/releases/tag/3.15.0)
+[![dd-sdk-ios 3.23.0](https://img.shields.io/badge/dd--sdk--ios-3.23.0-632CA6)](https://github.com/DataDog/dd-sdk-ios/releases/tag/3.23.0)
 
 .NET for Mac Catalyst bindings for the native [Datadog iOS SDK](https://github.com/DataDog/dd-sdk-ios)
 (`dd-sdk-ios`) - RUM, Logs, Trace, crash reporting and feature flags for the Mac Catalyst head of a
 .NET MAUI (or plain .NET for Mac Catalyst) app.
 
-Built against **dd-sdk-ios 3.15.0**, compiled from source for Mac Catalyst - Datadog publishes no
+Built against **dd-sdk-ios 3.23.0**, compiled from source for Mac Catalyst - Datadog publishes no
 Catalyst slices of its own.
 
 This is the Mac Catalyst sibling of [DatadogNet.iOS](https://github.com/sbokatuk/DatadogNet.iOS)
@@ -52,7 +52,7 @@ three components, not all four.
 | `DatadogNet.WebViewTracking.Mac` | `DatadogWebViewTracking` | WKWebView instrumentation |
 | `DatadogNet.CrashReporting.Mac` | `DatadogCrashReporting` | KSCrash-based crash reporting |
 | `DatadogNet.Flags.Mac` | `DatadogFlags` | Native framework only; no Objective-C API upstream yet |
-| `DatadogNet.Profiling.Mac` | `DatadogProfiling` | Native framework only; no Objective-C API upstream yet |
+| `DatadogNet.Profiling.Mac` | `DatadogProfiling` | Continuous and application-launch profiling through `DDProfilingConfiguration` |
 | `DatadogNet.Internal.Mac` | `DatadogInternal` | Shared plumbing; arrives transitively |
 | `DatadogNet.OpenTelemetryApi.Mac` | `OpenTelemetryApi` | Trace dependency; arrives transitively |
 
@@ -80,8 +80,8 @@ bindings:
 
 ```xml
 <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
-  <PackageReference Include="DatadogNet.Core.Mac" Version="3.15.0.1" />
-  <PackageReference Include="DatadogNet.RUM.Mac" Version="3.15.0.1" />
+  <PackageReference Include="DatadogNet.Core.Mac" Version="3.23.0.1" />
+  <PackageReference Include="DatadogNet.RUM.Mac" Version="3.23.0.1" />
 </ItemGroup>
 ```
 

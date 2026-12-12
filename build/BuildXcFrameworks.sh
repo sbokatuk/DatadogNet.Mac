@@ -207,14 +207,8 @@ EOF
 #
 # The table pins one or two load-bearing exports per framework - the Objective-C class behind
 # the package's main entry point wherever the framework exports Objective-C at all.
-# DatadogFlags and DatadogProfiling export no ObjC classes (no Objective-C API upstream yet),
-# and OpenTelemetryApi is pure Swift; for those the anchor is the Swift nominal type descriptor
-# of the module's entry type instead (mangled names verified with `xcrun swift-demangle`):
-#
-#   _$s12DatadogFlags0B0OMn        nominal type descriptor for DatadogFlags.Flags
-#   _$s16DatadogProfiling0B0OMn    nominal type descriptor for DatadogProfiling.Profiling
-#   _$s16OpenTelemetryApi0aB0VMn   nominal type descriptor for OpenTelemetryApi.OpenTelemetry
-# ---------------------------------------------------------------------------------------------
+# Flags and OpenTelemetryApi retain Swift-only APIs. Check stable Swift exports
+# for those modules and the Objective-C profiling classes used by the binding.
 
 typeset -A CANONICAL_EXPORTS
 CANONICAL_EXPORTS=(
@@ -227,7 +221,7 @@ CANONICAL_EXPORTS=(
     DatadogWebViewTracking  '_OBJC_CLASS_$_DDWebViewTracking'
     DatadogSessionReplay    '_OBJC_CLASS_$_DDSessionReplay _OBJC_CLASS_$_DDSessionReplayConfiguration'
     DatadogFlags            '_$s12DatadogFlags0B0OMn'
-    DatadogProfiling        '_$s16DatadogProfiling0B0OMn'
+    DatadogProfiling        '_$s16DatadogProfiling0B0OMn _OBJC_CLASS_$_DDProfiling _OBJC_CLASS_$_DDProfilingConfiguration'
     OpenTelemetryApi        '_$s16OpenTelemetryApi0aB0VMn'
 )
 
