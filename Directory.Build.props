@@ -17,7 +17,7 @@
       at the git tag $(DatadogNativeVersion) by build/BuildXcFrameworks.sh, which is why that
       script needs Xcode rather than just curl.
     -->
-    <DatadogNativeVersion>3.15.0</DatadogNativeVersion>
+    <DatadogNativeVersion>3.23.0</DatadogNativeVersion>
     <DatadogBindingRevision>1</DatadogBindingRevision>
     <VersionPrefix>$(DatadogNativeVersion).$(DatadogBindingRevision)</VersionPrefix>
 
